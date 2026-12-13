@@ -1,0 +1,11 @@
+{
+  "$schema": "https://wails.io/schemas/config.v2.json",
+  "name": "Galunch",
+  "outputfilename": "Galunch",
+  "info": {
+    "companyName": "Galunch",
+    "productName": "Galunch",
+    "productVersion": "1.1.0",
+    "comments": "Galgame launcher for Windows and macOS"
+  }
+}

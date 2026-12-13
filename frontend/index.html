@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Galunch</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="title-bar">
+    <div class="brand"><span data-icon="book"></span>Galunch</div>
+    <div class="tools">
+      <label class="search">
+        <span data-icon="search"></span>
+        <input id="search" type="search" placeholder="搜索游戏" aria-label="搜索游戏" disabled>
+        <kbd id="search-shortcut" aria-hidden="true"></kbd>
+      </label>
+      <button class="glass add" id="add-game" title="添加游戏" disabled>
+        <span data-icon="plus"></span>添加游戏
+      </button>
+      <button class="icon-button settings" id="open-settings" title="Wine 设置" aria-label="Wine 设置" hidden>
+        <span data-icon="settings"></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section id="spotlight" class="spotlight" aria-label="当前游戏" data-scene="blue">
+      <div class="scenery" aria-hidden="true">
+        <img alt="" draggable="false">
+        <img alt="" draggable="false">
+      </div>
+      <div class="spotlight-inner">
+        <div class="feature">
+          <div id="feature-details">
+            <div class="eyebrow">
+              <span data-icon="star"></span>
+              <span id="feature-status">游戏库</span>
+              <span class="rule"></span>
+            </div>
+            <h1 id="feature-title" aria-live="polite">Galunch</h1>
+            <div class="feature-meta" id="feature-meta" hidden>
+              <span><span data-icon="clock"></span><span id="feature-time"></span></span>
+              <span><span data-icon="history"></span><span id="feature-date"></span></span>
+            </div>
+            <p id="intro">正在载入游戏库…</p>
+          </div>
+          <div class="feature-actions" id="feature-actions" hidden>
+            <button id="feature-launch" class="button primary">
+              <span data-icon="play"></span><span class="launch-label">启动游戏</span>
+            </button>
+            <button id="feature-edit" class="glass round" aria-label="编辑游戏" title="编辑游戏">
+              <span data-icon="edit"></span>
+            </button>
+          </div>
+        </div>
+        <nav class="pager" id="pager" aria-label="切换游戏" hidden>
+          <button class="glass round" id="previous" aria-label="上一款游戏" title="上一款游戏 (←)">
+            <span data-icon="left"></span>
+          </button>
+          <div class="markers" id="markers"></div>
+          <button class="glass round" id="next" aria-label="下一款游戏" title="下一款游戏 (→)">
+            <span data-icon="right"></span>
+          </button>
+        </nav>
+      </div>
+    </section>
+
+    <section class="library" aria-labelledby="library-title">
+      <div class="library-bar">
+        <div class="library-title">
+          <span data-icon="library"></span>
+          <h2 id="library-title">我的游戏</h2>
+          <span id="game-count"></span>
+        </div>
+        <div class="library-tools">
+          <span class="total">累计游玩 <strong id="total-time">—</strong></span>
+          <label class="sort">
+            <span data-icon="sort"></span>
+            <select id="sort" aria-label="游戏排序" disabled>
+              <option value="recent">最近启动</option>
+              <option value="title">游戏名称</option>
+              <option value="time">游玩时长</option>
+              <option value="added">最近添加</option>
+            </select>
+            <span data-icon="down"></span>
+          </label>
+        </div>
+      </div>
+      <div class="shelf" id="shelf">
+        <div id="game-grid" class="game-grid"></div>
+        <div class="empty-state" id="empty" hidden>
+          <span data-icon="folder"></span>
+          <h3 id="empty-title"></h3>
+          <p id="empty-description"></p>
+          <button class="button secondary" id="empty-action"></button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <template id="game-template">
+    <article class="game-card">
+      <button class="card-select" aria-pressed="false">
+        <span class="cover">
+          <span class="cover-placeholder" data-icon="book" aria-hidden="true"></span>
+          <img class="cover-image" alt="" draggable="false" loading="lazy" hidden>
+          <span class="selection" aria-hidden="true" data-icon="check"></span>
+        </span>
+        <span class="card-info">
+          <span class="game-icon" data-icon="gamepad"></span>
+          <span class="card-copy">
+            <span class="game-title"></span>
+            <span class="card-meta">
+              <span><span data-icon="clock"></span><span class="playtime"></span></span>
+              <span><span data-icon="history"></span><span class="last-launch"></span></span>
+            </span>
+          </span>
+        </span>
+      </button>
+      <button class="card-launch round" aria-label="启动游戏"><span data-icon="play"></span></button>
+      <button class="rename icon-button" title="编辑游戏" aria-label="编辑游戏"><span data-icon="edit"></span></button>
+    </article>
+  </template>
+
+  <dialog id="edit-dialog" aria-labelledby="edit-title">
+    <form id="edit-form">
+      <div class="dialog-header">
+        <h2 id="edit-title">编辑游戏</h2>
+        <button class="icon-button dismiss" type="button" aria-label="关闭"><span data-icon="close"></span></button>
+      </div>
+      <label class="field">游戏名称<input id="name-input" maxlength="160" required></label>
+      <div class="exe-field">
+        <div class="exe-heading">
+          <label class="field" for="exe-input">EXE 文件路径</label>
+          <span id="exe-missing" role="status" hidden>原文件不可用，请重新选择</span>
+        </div>
+        <div class="field-row">
+          <input id="exe-input" type="text" required spellcheck="false" autocomplete="off"
+                 placeholder="输入或选择 .exe 文件路径" aria-describedby="exe-missing">
+          <button id="browse-exe" type="button" class="button secondary"><span data-icon="folder"></span>重新选择</button>
+        </div>
+      </div>
+      <fieldset>
+        <legend>游戏插画</legend>
+        <div id="art-stage" class="art-stage" role="group" aria-label="拖动图片或按方向键调整位置">
+          <span id="art-placeholder">尚未选择插画</span>
+          <img id="art-preview" alt="游戏插画预览" draggable="false" hidden>
+        </div>
+        <div class="art-tools">
+          <button id="choose-art" type="button" class="button secondary"><span data-icon="folder"></span>选择本地图片</button>
+          <button id="restore-art" type="button">恢复默认</button>
+        </div>
+        <p class="hint" id="art-hint">支持 JPG、PNG、WebP 和 HEIC</p>
+      </fieldset>
+      <p class="form-error" id="edit-error" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button class="button secondary dismiss" type="button">取消</button>
+        <button class="button primary" type="submit">保存</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="settings-dialog" aria-labelledby="settings-title">
+    <form id="settings-form">
+      <div class="dialog-header">
+        <h2 id="settings-title">Wine 设置</h2>
+        <button class="icon-button dismiss" type="button" aria-label="关闭"><span data-icon="close"></span></button>
+      </div>
+      <p id="settings-status" class="settings-status"></p>
+      <label class="field" for="wine-input">Wine 可执行文件</label>
+      <div class="field-row">
+        <input id="wine-input" placeholder="留空以自动检测" spellcheck="false" autocomplete="off">
+        <button class="button secondary" id="browse-wine" type="button">浏览…</button>
+      </div>
+      <p class="hint">可选择 Wine 可执行文件，或 <code>galwine</code> 等启动脚本。</p>
+      <p class="form-error" id="settings-error" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button class="button secondary dismiss" type="button">取消</button>
+        <button class="button primary" type="submit">保存</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" hidden>
+    <span data-icon="info"></span>
+    <span role="status" id="toast-text"></span>
+    <button class="icon-button" id="close-toast" aria-label="关闭提示"><span data-icon="close"></span></button>
+  </div>
+</body>
+</html>

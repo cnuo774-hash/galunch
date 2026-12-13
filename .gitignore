@@ -1,0 +1,10 @@
+/build/bin/
+/frontend/wailsjs/
+/*.syso
+/*.exe
+/dist/
+/library.json
+/artwork/
+.env
+.env.*
+.DS_Store

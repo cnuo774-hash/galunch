@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "https://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundlePackageType</key><string>APPL</string>
+    <key>CFBundleName</key><string>Galunch</string>
+    <key>CFBundleExecutable</key><string>{{.OutputFilename}}</string>
+    <key>CFBundleIdentifier</key><string>io.galunch.launcher</string>
+    <key>CFBundleVersion</key><string>{{.Info.ProductVersion}}</string>
+    <key>CFBundleShortVersionString</key><string>{{.Info.ProductVersion}}</string>
+    <key>CFBundleIconFile</key><string>iconfile</string>
+    <key>LSApplicationCategoryType</key><string>public.app-category.games</string>
+    <key>LSMinimumSystemVersion</key><string>12.3</string>
+    <key>NSHighResolutionCapable</key><true/>
+</dict>
+</plist>
